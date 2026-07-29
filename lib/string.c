@@ -17,6 +17,9 @@
  * * Sat Feb 09 2002, Jason Thomas <jason@topic.com.au>,
  *                    Matthew Hawkins <matt@mh.dropbear.id.au>
  * -  Kissed strtok() goodbye
+ *
+ * * Sat Jul 18 2026, Stanly Silas <vstanlysilas@gmail.com>
+ * - Added stpcpy()
  */
 
 #include <linux/types.h>
@@ -76,6 +79,23 @@ int strcasecmp(const char *s1, const char *s2)
 }
 EXPORT_SYMBOL(strcasecmp);
 #endif
+
+/**
+ * stpcpy - fix for old GCC code
+ * Author: vstanlysilas@gmail.com
+ */
+char *stpcpy(char *dest, const char *src)
+{
+	char *tmp = dest;
+
+	while ((*tmp = *src) != '\0') {
+		tmp++;
+		src++;
+	}
+
+	return tmp;
+}
+EXPORT_SYMBOL(stpcpy);
 
 #ifndef __HAVE_ARCH_STRCPY
 /**

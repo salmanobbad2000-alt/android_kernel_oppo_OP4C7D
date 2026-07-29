@@ -14,6 +14,11 @@
 /*
  * Author: Xiao Wang <xiao.wang@mediatek.com>
  */
+/*
+ * Revision History:
+ * -----------------
+ * vstanlysilas@gmail.com	-	fix Clang indentation issues	-	2026-07-15
+ */
 #include <linux/list.h>
 #include <linux/device.h>
 #include <linux/module.h>
@@ -907,7 +912,7 @@ again:
 		else
 			retry = 0;
 		/* where are we going */
-			if (retry) {
+		if (retry) {
 				/* ACK interrupt */
 			cldma_write32(md_ctrl->cldma_ap_pdn_base,
 				CLDMA_AP_L2RISAR0,
@@ -923,7 +928,7 @@ again:
 					&md_ctrl->cldma_timeout_lock,
 					flags);
 				goto again;
-			}
+		}
 	}
 	spin_unlock_irqrestore(&md_ctrl->cldma_timeout_lock, flags);
 

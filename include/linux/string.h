@@ -170,4 +170,13 @@ static inline const char *kbasename(const char *path)
 	return tail ? tail + 1 : path;
 }
 
+/* Compatibility for old GCC-built vendor kernels
+ * Author: vstanlysilas@gmail.com
+ */
+#ifndef bcmp
+#define bcmp(a, b, len) memcmp((a), (b), (len))
+#endif
+
+extern char *stpcpy(char *dest, const char *src);
+
 #endif /* _LINUX_STRING_H_ */

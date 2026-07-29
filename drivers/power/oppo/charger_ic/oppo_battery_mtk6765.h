@@ -12,6 +12,7 @@
 ** --------------------------- Revision History: ------------------------------------
 * <version>       <date>         <author>              			<desc>
 * Revision 1.0    2018-11-09   Jianchao.Shi@PSW.BSP.CHG   	Created for new architecture
+* Revision 2.0    2026-07-15   vstanlysilas@gmail.com       Adjust #include paths
 *************************************************************************************/
 #ifndef __OPPO_BATTERY_MTK6779_H__
 #define __OPPO_BATTERY_MTK6779_H__
@@ -28,19 +29,19 @@
 #include <mt-plat/mtk_charger.h>
 #include <mt-plat/mtk_battery.h>
 
-#include "../../../../kernel-4.9/drivers/power/supply/mediatek/misc/mtk_gauge_time_service.h"
+#include "../../../../drivers/power/supply/mediatek/misc/mtk_gauge_time_service.h"
 
-#include "../../../../kernel-4.9/drivers/power/supply/mediatek/charger/charger_class.h"
+#include "../../../../drivers/power/supply/mediatek/charger/charger_class.h"
 
 /* PD */
-#include "../../../../kernel-4.9/drivers/misc/mediatek/typec/tcpc/inc/tcpm.h"
+#include "../../../../drivers/misc/mediatek/typec/tcpc/inc/tcpm.h"
 
-#include "../../../../kernel-4.9/drivers/misc/mediatek/typec/tcpc/inc/mtk_direct_charge_vdm.h"
+#include "../../../../drivers/misc/mediatek/typec/tcpc/inc/mtk_direct_charge_vdm.h"
 
 struct charger_manager;
-#include "../../../../kernel-4.9/drivers/power/supply/mediatek/charger/mtk_pe_intf.h"
-#include "../../../../kernel-4.9/drivers/power/supply/mediatek/charger/mtk_pe20_intf.h"
-#include "../../../../kernel-4.9/drivers/power/supply/mediatek/charger/mtk_pdc_intf.h"
+#include "../../../../drivers/power/supply/mediatek/charger/mtk_pe_intf.h"
+#include "../../../../drivers/power/supply/mediatek/charger/mtk_pe20_intf.h"
+#include "../../../../drivers/power/supply/mediatek/charger/mtk_pdc_intf.h"
 
 //====================================================================//
 /* mtk_pe40_intf begin */
