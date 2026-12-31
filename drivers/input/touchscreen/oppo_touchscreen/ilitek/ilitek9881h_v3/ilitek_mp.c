@@ -679,9 +679,11 @@ static int parser_get_ini_phy_data(char *data, int fsize)
         }
 
         /* copy section's name without square brackets to its real buffer */
-        strncpy(ilitek_ini_file_data[g_ini_items].pSectionName,
-                tmpSectionName, PARSER_MAX_KEY_NAME_LEN);
-        ilitek_ini_file_data[g_ini_items].iSectionNameLen = strlen(tmpSectionName);
+        strlcpy(ilitek_ini_file_data[g_ini_items].pSectionName,
+                tmpSectionName,
+                sizeof(ilitek_ini_file_data[g_ini_items].pSectionName));
+        ilitek_ini_file_data[g_ini_items].iSectionNameLen =
+                strlen(ilitek_ini_file_data[g_ini_items].pSectionName);
 
         isEqualSign = 0;
         for (i = 0; i < n; i++) {
