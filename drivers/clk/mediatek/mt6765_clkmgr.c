@@ -226,7 +226,7 @@ static int pll_div_value_map(int index)
 static ssize_t armpll1_fsel_write(struct file *file, const char __user *buffer,
 				   size_t count, loff_t *data)
 {
-	char desc[32];
+	char desc[32] = { 0 };
 	int len = 0;
 	unsigned int ctrl_value = 0;
 	int div;
