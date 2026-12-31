@@ -258,7 +258,7 @@ static ssize_t armpll1_fsel_write(struct file *file, const char __user *buffer,
 static ssize_t armpll2_fsel_write(struct file *file, const char __user *buffer,
 				  size_t count, loff_t *data)
 {
-	char desc[32];
+	char desc[32] = { 0 };
 	int len = 0;
 	unsigned int ctrl_value = 0;
 	int div;
@@ -290,7 +290,7 @@ static ssize_t armpll2_fsel_write(struct file *file, const char __user *buffer,
 static ssize_t ccipll_fsel_write(struct file *file, const char __user *buffer,
 				    size_t count, loff_t *data)
 {
-	char desc[32];
+	char desc[32] = { 0 };
 	int len = 0;
 	unsigned int ctrl_value = 0;
 	int div;
@@ -323,7 +323,7 @@ static ssize_t ccipll_fsel_write(struct file *file, const char __user *buffer,
 static ssize_t mmpll_fsel_write(struct file *file, const char __user *buffer,
 				    size_t count, loff_t *data)
 {
-		char desc[32];
+	char desc[32] = { 0 };
 		int len = 0;
 		unsigned int con0_value, con1_value;
 
@@ -342,7 +342,7 @@ static ssize_t mmpll_fsel_write(struct file *file, const char __user *buffer,
 static ssize_t gpupll_fsel_write(struct file *file, const char __user *buffer,
 				    size_t count, loff_t *data)
 {
-		char desc[32];
+	char desc[32] = { 0 };
 		int len = 0;
 		unsigned int con0_value, con1_value;
 
