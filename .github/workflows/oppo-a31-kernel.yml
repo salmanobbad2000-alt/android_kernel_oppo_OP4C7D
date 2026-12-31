@@ -43,7 +43,7 @@ jobs:
 
       - name: Build kernel and device trees
         run: |
-          make -j2 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCFLAGS=-fcommon KCFLAGS=-Wno-error=array-bounds DTC=/usr/bin/dtc python=python2 Image-dtb
+          make -j2 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCFLAGS=-fcommon KCFLAGS='-Wno-error=array-bounds -Wno-error=packed-not-aligned' DTC=/usr/bin/dtc python=python2 Image-dtb
 
       - name: Show build outputs
         if: success()
