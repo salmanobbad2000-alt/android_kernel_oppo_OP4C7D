@@ -2620,7 +2620,7 @@ err:
 static ssize_t qtaguid_ctrl_proc_write(struct file *file, const char __user *buffer,
 				   size_t count, loff_t *offp)
 {
-	char input_buf[MAX_QTAGUID_CTRL_INPUT_LEN];
+	char input_buf[MAX_QTAGUID_CTRL_INPUT_LEN] = { 0 };
 
 	if (unlikely(module_passive))
 		return count;
