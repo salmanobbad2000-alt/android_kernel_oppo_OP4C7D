@@ -73,7 +73,8 @@ static struct pid_stat *create_pid_stat(struct tag_stat *tag_entry, char *comm, 
 	new_pid_stat_entry->pid = pid;
 	new_pid_stat_entry->uid = tag_entry->tn.tag;
 	new_pid_stat_entry->index = entry_index++; /* just for test */
-	strncpy(new_pid_stat_entry->tn.tag, comm, TASK_COMM_LEN);
+	strlcpy(new_pid_stat_entry->tn.tag, comm,
+		 sizeof(new_pid_stat_entry->tn.tag));
 
 	if (pid_stat_tree_insert(new_pid_stat_entry, &tag_entry->pid_stat_tree)) {
 		kfree(new_pid_stat_entry);
