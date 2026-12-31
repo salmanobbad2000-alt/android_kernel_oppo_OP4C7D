@@ -20,7 +20,10 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc binutils bison flex lld gcc-aarch64-linux-gnu             binutils-aarch64-linux-gnu libssl-dev libelf-dev make python3
+          sudo apt-get install -y bc binutils bison flex lld gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu libssl-dev libelf-dev make python3
+          command -v ld.lld
+          ld.lld --version
+          command -v aarch64-linux-gnu-ld
 
       - name: Set up legacy Python 2 runtime for MediaTek DrvGen
         run: |
