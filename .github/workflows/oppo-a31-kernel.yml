@@ -22,10 +22,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bc bison flex gcc-aarch64-linux-gnu             binutils-aarch64-linux-gnu libssl-dev libelf-dev make python3
 
-      - name: Set up legacy Python for MediaTek DrvGen
-        uses: actions/setup-python@v5
-        with:
-          python-version: '2.7'
+      - name: Set up legacy Python 2 runtime for MediaTek DrvGen
+        run: |
+          docker pull python:2.7
+          cat > "$RUNNER_TEMP/python2" <<'EOF'
+          #!/usr/bin/env bash
+          set -e
+          docker run --rm -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" python:2.7 python "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/python2"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
       - name: Configure OPPO A31
         run: |
