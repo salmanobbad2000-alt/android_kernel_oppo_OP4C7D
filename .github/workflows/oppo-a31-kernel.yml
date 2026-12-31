@@ -22,6 +22,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bc bison flex gcc-aarch64-linux-gnu             binutils-aarch64-linux-gnu libssl-dev libelf-dev make python3
 
+      - name: Set up legacy Python for MediaTek DrvGen
+        uses: actions/setup-python@v5
+        with:
+          python-version: '2.7'
+
       - name: Configure OPPO A31
         run: |
           make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oppo6765_19581_defconfig
@@ -29,13 +34,13 @@ jobs:
 
       - name: Build kernel and device trees
         run: |
-          make -j2 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- Image-dtb
+          make -j2 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- python=python2 Image-dtb
 
       - name: Show build outputs
         if: success()
         run: |
           ls -lh arch/arm64/boot/Image* || true
-          find arch/arm64/boot/dts -type f \\( -name '*.dtb' -o -name '*.dtbo' \\) -print
+          find arch/arm64/boot/dts -type f \( -name '*.dtb' -o -name '*.dtbo' \) -print
 
       - name: Upload kernel and device tree artifacts
         if: success()
