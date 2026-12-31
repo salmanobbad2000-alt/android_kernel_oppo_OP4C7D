@@ -1138,7 +1138,7 @@ static ssize_t watchdog_write(struct file *file, const char __user *buf, size_t 
 		if (copy_from_user(&value, buf, sizeof(s32)))
 			return -EFAULT;
 	} else if (count <= 11) { /* ASCII perhaps? */
-		char ascii_value[11];
+		char ascii_value[11] = { 0 };
 		unsigned long int ulval;
 		int ret;
 
