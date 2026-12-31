@@ -214,10 +214,10 @@ static int __init control_devkmsg(char *str)
 	 */
 	if (devkmsg_log == DEVKMSG_LOG_MASK_ON) {
 		memset(devkmsg_log_str, 0, DEVKMSG_STR_MAX_SIZE);
-		strlcpy(devkmsg_log_str, "on", sizeof(devkmsg_log_str));
+		strlcpy(devkmsg_log_str, "on", DEVKMSG_STR_MAX_SIZE);
 	} else if (devkmsg_log == DEVKMSG_LOG_MASK_OFF) {
 		memset(devkmsg_log_str, 0, DEVKMSG_STR_MAX_SIZE);
-		strlcpy(devkmsg_log_str, "off", sizeof(devkmsg_log_str));
+		strlcpy(devkmsg_log_str, "off", DEVKMSG_STR_MAX_SIZE);
 	}
 	/* else "ratelimit" which is set by default. */
 
@@ -266,9 +266,9 @@ int devkmsg_sysctl_set_loglvl(struct ctl_table *table, int write,
 
 			/* ... and restore old setting. */
 			devkmsg_log = old;
-			memset(devkmsg_log_str, 0, sizeof(devkmsg_log_str));
+			memset(devkmsg_log_str, 0, DEVKMSG_STR_MAX_SIZE);
 			strlcpy(devkmsg_log_str, old_str,
-				sizeof(devkmsg_log_str));
+				DEVKMSG_STR_MAX_SIZE);
 
 			return -EINVAL;
 		}
