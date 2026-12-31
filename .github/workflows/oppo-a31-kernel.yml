@@ -1,0 +1,50 @@
+name: OPPO A31 Kernel Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ci/github-actions-kernel-build
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex gcc-aarch64-linux-gnu             binutils-aarch64-linux-gnu libssl-dev libelf-dev make python3
+
+      - name: Configure OPPO A31
+        run: |
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oppo6765_19581_defconfig
+          grep -E 'CONFIG_MACH_MT6765=|CONFIG_PINCTRL_MT6765=|CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE=' .config || true
+
+      - name: Build kernel and device trees
+        run: |
+          make -j2 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- Image-dtb
+
+      - name: Show build outputs
+        if: success()
+        run: |
+          ls -lh arch/arm64/boot/Image* || true
+          find arch/arm64/boot/dts -type f \\( -name '*.dtb' -o -name '*.dtbo' \\) -print
+
+      - name: Upload kernel and device tree artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BloomOS-A31-kernel-test
+          path: |
+            arch/arm64/boot/Image*
+            arch/arm64/boot/dts/**/*.dtb
+            arch/arm64/boot/dts/**/*.dtbo
+          if-no-files-found: error
+          retention-days: 7
