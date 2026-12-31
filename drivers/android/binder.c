@@ -3588,7 +3588,7 @@ static struct binder_node *binder_get_node_refs_for_txn(
 
 void parse_parcel(struct binder_transaction_data *tr, char *out_buf)
 {
-	char buf[BUFFER_LENGTH];
+	char buf[BUFFER_LENGTH] = { 0 };
 	int loop_count;
 	int i = 0;
 
