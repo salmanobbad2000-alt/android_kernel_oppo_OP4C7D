@@ -25,6 +25,11 @@ jobs:
             bc bison build-essential curl flex git libelf-dev libncurses-dev \
             libssl-dev lzop make python3 rsync unzip zip zlib1g-dev
 
+      - name: Select stable lotus-kernel branch
+        run: |
+          sed -i 's/^KERNEL_BRANCH="lotus-staging"$/KERNEL_BRANCH="lotus-kernel"/' build
+          grep -Fx 'KERNEL_BRANCH="lotus-kernel"' build
+
       - name: Build OPPO A31 kernel
         run: |
           bash -o pipefail ./build
