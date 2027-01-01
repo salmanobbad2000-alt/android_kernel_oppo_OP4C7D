@@ -1,0 +1,42 @@
+name: BloomOS Lotus Kernel Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout developer build script
+        uses: actions/checkout@v4
+        with:
+          repository: ansh-m14x/Kernel-builder-a31
+          ref: main
+          fetch-depth: 1
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            bc bison build-essential curl flex git libelf-dev libncurses-dev \
+            libssl-dev lzop make python3 rsync unzip zip zlib1g-dev
+
+      - name: Build OPPO A31 kernel
+        run: |
+          bash -o pipefail ./build
+
+      - name: Upload build outputs and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BloomOS-Lotus-Kernel-${{ github.run_number }}
+          path: |
+            Lotus-Kernel-*.zip
+            build.log
+            myKernel/out/arch/arm64/boot/Image*
+          if-no-files-found: warn
+          retention-days: 7
