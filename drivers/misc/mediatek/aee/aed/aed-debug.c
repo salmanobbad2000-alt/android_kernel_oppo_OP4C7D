@@ -153,7 +153,7 @@ static ssize_t proc_generate_wdt_write(struct file *file,
 			const char __user *buf, size_t size, loff_t *ppos)
 {
 	unsigned int i = 0;
-	char msg[4];
+	char msg[4] = { 0 };
 	unsigned char name[20] = { 0 };
 
 	if ((size < 2) || (size > sizeof(msg))) {
@@ -363,7 +363,7 @@ static ssize_t proc_generate_oops_read(struct file *file,
 static ssize_t proc_generate_oops_write(struct file *file,
 			const char __user *buf, size_t size, loff_t *ppos)
 {
-	char msg[6];
+	char msg[6] = { 0 };
 	int test_case, test_subcase, test_cpu;
 
 	if ((size < 2) || (size > sizeof(msg))) {
@@ -439,7 +439,7 @@ static ssize_t proc_generate_nested_ke_read(struct file *file, char __user *buf,
 static ssize_t proc_generate_nested_ke_write(struct file *file,
 			const char __user *buf, size_t size, loff_t *ppos)
 {
-	char msg[6];
+	char msg[6] = { 0 };
 	int test_case, test_subcase, test_cpu;
 
 	if ((size < 2) || (size > sizeof(msg))) {
@@ -620,7 +620,7 @@ static ssize_t proc_generate_kernel_notify_write(struct file *file,
 						 size_t size,
 						 loff_t *ppos)
 {
-	char msg[164], *colon_ptr;
+	char msg[164] = { 0 }, *colon_ptr;
 
 	if (size == 0)
 		return -EINVAL;
