@@ -757,8 +757,8 @@ static void ee_gen_type_msg(void)
 	rep_msg->cmdType = AE_RSP;
 	rep_msg->cmdId = AE_REQ_TYPE;
 	rep_msg->len = strlen((char const *)&eerec->assert_type) + 1;
-	strncpy(data, (char const *)&eerec->assert_type,
-		strlen((char const *)&eerec->assert_type));
+	memcpy(data, (char const *)&eerec->assert_type,
+		rep_msg->len);
 }
 
 static void ee_gen_process_msg(void)
